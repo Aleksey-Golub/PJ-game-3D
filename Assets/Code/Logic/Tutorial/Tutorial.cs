@@ -10,6 +10,7 @@ public class Tutorial : MonoBehaviour, ISavedProgressReader, ISavedProgressWrite
     
     private IGameFactory _gameFactory;
     private IPersistentProgressService _progressService;
+    private IAdsService _adsService;
     private Player _player;
 
     private TutorialStage _currentStage;
@@ -17,10 +18,11 @@ public class Tutorial : MonoBehaviour, ISavedProgressReader, ISavedProgressWrite
     private Timer _timer;
     private float _lastTime = 0;
 
-    public void Construct(IGameFactory gameFactory, IPersistentProgressService progressService, Player player)
+    public void Construct(IGameFactory gameFactory, IPersistentProgressService progressService, IAdsService adsService, Player player)
     {
         _gameFactory = gameFactory;
         _progressService = progressService;
+        _adsService = adsService;
         _player = player;
 
         _progressService.Progress.PlayerProgress.UpgradeItemsProgress.Changed += OnUpgradeItemsProgress_Changed;
@@ -138,6 +140,7 @@ public class Tutorial : MonoBehaviour, ISavedProgressReader, ISavedProgressWrite
         if (_currentStage.IsComplited && _currentStage.IsFinal)
         {
             _isCompleted = true;
+            _adsService.ShowSticky();
             WriteToProgress(_progressService.Progress);
 
             Destroy(gameObject);

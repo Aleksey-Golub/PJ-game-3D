@@ -132,5 +132,25 @@ namespace Code.Services
             Logger.Log("[PlatformLayer] DocumentVisibilitySetToHidden() call disabled for GP");
 #endif
         }
+
+        public static bool SkipStickyBeforeTutorialCompleted()
+        {
+#if GAME_PUSH
+            var gpPlatform = GamePush.GP_Platform.Type();
+            return gpPlatform is GamePush.Platform.RUSTORE;
+#else
+            return false;
+#endif
+        }
+
+        public static bool SkipPreloaderBeforeTutorialCompleted()
+        {
+#if GAME_PUSH
+            var gpPlatform = GamePush.GP_Platform.Type();
+            return gpPlatform is GamePush.Platform.RUSTORE;
+#else
+            return false;
+#endif
+        }
     }
 }

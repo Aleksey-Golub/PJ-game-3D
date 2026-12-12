@@ -143,6 +143,12 @@ namespace Code.Services
         {
             Logger.Log($"[AdsService] start ShowSticky()");
 
+            if (!IsTutorialCompleted() && PlatformLayer.SkipStickyBeforeTutorialCompleted())
+            {
+                Logger.LogWarning($"[AdsService] trying to show Sticky, but tutorial is not completed");
+                return;
+            }
+
             if (!IsStickyAvailable())
             {
                 Logger.LogWarning($"[AdsService] trying to show Sticky, but it is not available");
@@ -185,6 +191,12 @@ namespace Code.Services
         public void ShowPreloader()
         {
             Logger.Log($"[AdsService] start ShowPreloader()");
+
+            if (!IsTutorialCompleted() && PlatformLayer.SkipPreloaderBeforeTutorialCompleted())
+            {
+                Logger.LogWarning($"[AdsService] trying to show Preloader, but tutorial is not completed");
+                return;
+            }
 
             if (!IsPreloaderAvailable())
             {

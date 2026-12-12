@@ -266,7 +266,7 @@ namespace Code.Infrastructure
             TutorialMatcher tutorialMatcher = _configs.GetMatcherForTutorial(sceneName);
             Tutorial tutorial = InstantiateRegistered(tutorialMatcher.Template).GetComponent<Tutorial>();
 
-            tutorial.Construct(this, _progressService, _hero.GetComponent<Player>());
+            tutorial.Construct(this, _progressService, _adsService, _hero.GetComponent<Player>());
 
             return tutorial;
         }
